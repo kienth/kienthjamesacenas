@@ -56,6 +56,7 @@ export interface CertificationItem {
   title: string;
   type: string;
   issuer: string;
+  date?: string;
   partners: string[];
   description: string;
   signatory: string;
@@ -386,6 +387,21 @@ export const RESUME_DATA = {
         "Lois Marie R. Murillo — PO IV / OIC-PPD Chief",
       ],
     },
+    {
+      id: "dswd-career-self-development-2026",
+      title: "Career & Self-Development Award (Civil Service Professional Eligibility)",
+      event:
+        "2026 Policy and Plans Division — Gawad sa Paglilingkod na may Puso at Dedikasyon (GAWAD PPD)",
+      issuer: "Department of Social Welfare and Development (DSWD) Field Office X",
+      date: "December 1, 2026",
+      location: "Northern Mindanao, Philippines",
+      citation:
+        "Awarded for successfully passing the August 2026 Civil Service Examination – Pen and Paper Test (CSE-PPT) Professional Level.",
+      signatories: [
+        "Glofelia J. Uayan — Regional Director",
+        "Lois Marie R. Murillo — PO IV / OIC-PPD Chief",
+      ],
+    },
   ] satisfies AwardItem[],
   certifications: [
     {
@@ -400,6 +416,18 @@ export const RESUME_DATA = {
       signatoryTitle: "Executive Director, ASEAN Foundation",
       pdfFilename: "Kienth_James_Acenas_AI_Ready_ASEAN_Certificate.pdf",
       pdfUrl: `${BASE_PATH}/Kienth_James_Acenas_AI_Ready_ASEAN_Certificate.pdf`,
+    },
+    {
+      id: "dswd-infosec-cybersecurity-2025",
+      title: "Orientation on Information Security and Cybersecurity Awareness 2025",
+      type: "Certificate of Participation",
+      issuer: "Department of Social Welfare and Development (DSWD) Field Office X",
+      date: "April 4, 2025",
+      partners: ["Information Security", "Cybersecurity Awareness", "DSWD Region X"],
+      description:
+        "Actively participated in the Orientation on Information Security and Cybersecurity Awareness held at DRMD – Regional Operations Center, Cagayan de Oro City.",
+      signatory: "Ramel F. Jamen",
+      signatoryTitle: "Regional Director, DSWD Field Office X",
     },
   ] satisfies CertificationItem[],
 };

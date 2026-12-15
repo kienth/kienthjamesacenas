@@ -346,6 +346,30 @@ doc
     { width: contentWidth, lineGap: 2 }
   );
 
+doc.moveDown(0.5);
+ensureSpace(65);
+doc
+  .font("Helvetica-Bold")
+  .fontSize(10.5)
+  .fillColor(COLORS.text)
+  .text("Career & Self-Development Award — Civil Service Professional Eligibility (CSE-PPT)");
+doc
+  .font("Helvetica")
+  .fontSize(10)
+  .fillColor(COLORS.text)
+  .text(
+    "Department of Social Welfare and Development (DSWD) Field Office X — 2026 GAWAD PPD • December 1, 2026"
+  );
+doc.moveDown(0.15);
+doc
+  .font("Helvetica")
+  .fontSize(9.5)
+  .fillColor(COLORS.muted)
+  .text(
+    "Awarded for successfully passing the August 2026 Civil Service Examination – Pen and Paper Test (CSE-PPT) Professional Level.",
+    { width: contentWidth, lineGap: 2 }
+  );
+
 // Certifications
 drawSectionTitle("Certifications");
 ensureSpace(60);
@@ -364,6 +388,24 @@ doc
   .fontSize(9.5)
   .fillColor(COLORS.muted)
   .text("Signed by Dr. Piti Srisangnam, Executive Director, ASEAN Foundation");
+
+doc.moveDown(0.45);
+ensureSpace(55);
+doc
+  .font("Helvetica-Bold")
+  .fontSize(10.5)
+  .fillColor(COLORS.text)
+  .text("Orientation on Information Security and Cybersecurity Awareness 2025");
+doc
+  .font("Helvetica")
+  .fontSize(10)
+  .fillColor(COLORS.text)
+  .text("Department of Social Welfare and Development (DSWD) Field Office X • April 4, 2025");
+doc
+  .font("Helvetica")
+  .fontSize(9.5)
+  .fillColor(COLORS.muted)
+  .text("Certificate of Participation — DRMD Regional Operations Center, Cagayan de Oro City");
 
 doc.end();
 

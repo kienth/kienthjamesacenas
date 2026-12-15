@@ -803,6 +803,14 @@ export function ResumePage() {
                     </div>
 
                     <div className="flex shrink-0 flex-col items-start gap-2.5 sm:items-end">
+                      {cert.date && (
+                        <Badge
+                          variant="secondary"
+                          className="rounded-full px-3 py-1 font-mono text-xs"
+                        >
+                          {cert.date}
+                        </Badge>
+                      )}
                       <div className="rounded-lg border border-border/70 bg-muted/40 px-3 py-2 text-left sm:text-right">
                         <p className="text-xs font-medium text-foreground">
                           {cert.signatory}
