@@ -321,6 +321,31 @@ doc
   .fillColor(COLORS.text)
   .text("Graduated 2020");
 
+// Awards & Recognition
+drawSectionTitle("Awards & Recognition");
+ensureSpace(85);
+doc
+  .font("Helvetica-Bold")
+  .fontSize(10.5)
+  .fillColor(COLORS.text)
+  .text("Digital Innovation and Process Improvement Excellence Award");
+doc
+  .font("Helvetica")
+  .fontSize(10)
+  .fillColor(COLORS.text)
+  .text(
+    "Department of Social Welfare and Development (DSWD) Field Office X — 2026 GAWAD PPD • December 1, 2026"
+  );
+doc.moveDown(0.2);
+doc
+  .font("Helvetica")
+  .fontSize(9.5)
+  .fillColor(COLORS.muted)
+  .text(
+    "Recognized for exceptional dedication, technical expertise, and initiative in developing digital solutions and automating office processes—simplifying complex workflows, reducing manual workloads, and improving office efficiency.",
+    { width: contentWidth, lineGap: 2 }
+  );
+
 // Certifications
 drawSectionTitle("Certifications");
 ensureSpace(60);

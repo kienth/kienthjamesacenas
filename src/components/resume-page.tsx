@@ -24,6 +24,7 @@ import {
   Phone,
   RefreshCw,
   Sparkles,
+  Trophy,
   Users,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -309,6 +310,7 @@ export function ResumePage() {
     experience,
     technicalSkills,
     education,
+    awards,
     certifications,
   } = RESUME_DATA;
 
@@ -662,12 +664,12 @@ export function ResumePage() {
 
         <Separator className="opacity-60" />
 
-        {/* EDUCATION & CERTIFICATIONS */}
+        {/* EDUCATION, AWARDS & CERTIFICATIONS */}
         <section id="education" className="scroll-mt-24 space-y-6">
           <FadeIn>
             <SectionHeading
               eyebrow="Academic & Credentials"
-              title="Education & Certifications"
+              title="Education, Awards & Certifications"
             />
           </FadeIn>
 
@@ -696,6 +698,64 @@ export function ResumePage() {
               </CardContent>
             </Card>
           </FadeIn>
+
+          <StaggerContainer className="grid gap-4">
+            {awards.map((award) => (
+              <StaggerItem key={award.id}>
+                <Card className="group relative overflow-hidden border-border/70 bg-card/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-500/40 hover:shadow-md dark:bg-card/60 print:break-inside-avoid">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-red-500 to-amber-400 opacity-85"
+                  />
+                  <CardContent className="flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-start">
+                    <div className="flex items-start gap-4">
+                      <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-600 transition-transform duration-300 group-hover:scale-105 dark:text-amber-400">
+                        <Trophy className="size-5" />
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-base font-semibold tracking-tight sm:text-lg">
+                            {award.title}
+                          </h3>
+                          <Badge className="rounded-full bg-amber-500/15 text-[11px] font-medium text-amber-700 hover:bg-amber-500/20 dark:text-amber-300">
+                            Excellence Award
+                          </Badge>
+                        </div>
+                        <p className="text-sm font-medium text-foreground/90">
+                          {award.issuer}
+                        </p>
+                        <p className="text-xs font-medium text-muted-foreground">
+                          {award.event}
+                        </p>
+                        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                          {award.citation}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
+                      <Badge
+                        variant="secondary"
+                        className="rounded-full px-3 py-1 font-mono text-xs"
+                      >
+                        {award.date}
+                      </Badge>
+                      <div className="rounded-lg border border-border/70 bg-muted/40 px-3 py-2 text-left sm:text-right">
+                        {award.signatories.map((sig) => (
+                          <p
+                            key={sig}
+                            className="text-[11px] leading-snug text-muted-foreground"
+                          >
+                            {sig}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
 
           <StaggerContainer className="grid gap-4">
             {certifications.map((cert) => (

@@ -40,6 +40,17 @@ export interface ImpactMetric {
   context: string;
 }
 
+export interface AwardItem {
+  id: string;
+  title: string;
+  event: string;
+  issuer: string;
+  date: string;
+  location: string;
+  citation: string;
+  signatories: string[];
+}
+
 export interface CertificationItem {
   id: string;
   title: string;
@@ -359,6 +370,23 @@ export const RESUME_DATA = {
     institution: "University of Science and Technology of the Philippines – Cagayan de Oro",
     graduated: "2020",
   },
+  awards: [
+    {
+      id: "dswd-digital-innovation-2026",
+      title: "Digital Innovation and Process Improvement Excellence Award",
+      event:
+        "2026 Policy and Plans Division — Gawad sa Paglilingkod na may Puso at Dedikasyon (GAWAD PPD)",
+      issuer: "Department of Social Welfare and Development (DSWD) Field Office X",
+      date: "December 1, 2026",
+      location: "Northern Mindanao, Philippines",
+      citation:
+        "Recognized for exceptional dedication, technical expertise, and initiative in developing digital solutions and automating office processes—simplifying complex workflows, reducing manual workloads, addressing operational challenges, and improving overall office efficiency.",
+      signatories: [
+        "Glofelia B. Uayan — Regional Director",
+        "Lois Marie R. Murillo — PO IV / OIC-PPD Chief",
+      ],
+    },
+  ] satisfies AwardItem[],
   certifications: [
     {
       id: "ai-ready-asean-hour-of-code",
