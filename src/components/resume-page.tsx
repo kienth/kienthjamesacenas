@@ -742,13 +742,28 @@ export function ResumePage() {
                       </div>
                     </div>
 
-                    <div className="shrink-0 rounded-lg border border-border/70 bg-muted/40 px-3 py-2 text-left sm:text-right">
-                      <p className="text-xs font-medium text-foreground">
-                        {cert.signatory}
-                      </p>
-                      <p className="text-[11px] text-muted-foreground">
-                        {cert.signatoryTitle}
-                      </p>
+                    <div className="flex shrink-0 flex-col items-start gap-2.5 sm:items-end">
+                      <div className="rounded-lg border border-border/70 bg-muted/40 px-3 py-2 text-left sm:text-right">
+                        <p className="text-xs font-medium text-foreground">
+                          {cert.signatory}
+                        </p>
+                        <p className="text-[11px] text-muted-foreground">
+                          {cert.signatoryTitle}
+                        </p>
+                      </div>
+                      {cert.pdfUrl && (
+                        <a
+                          href={cert.pdfUrl}
+                          download={cert.pdfFilename}
+                          className={cn(
+                            buttonVariants({ variant: "outline", size: "sm" }),
+                            "gap-1.5 rounded-full px-3 text-xs print:hidden"
+                          )}
+                        >
+                          <Download className="size-3.5" />
+                          Download Certificate
+                        </a>
+                      )}
                     </div>
                   </CardContent>
                 </Card>

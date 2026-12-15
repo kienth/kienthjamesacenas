@@ -49,12 +49,14 @@ export interface CertificationItem {
   description: string;
   signatory: string;
   signatoryTitle: string;
+  pdfFilename?: string;
+  pdfUrl?: string;
 }
 
+const BASE_PATH = process.env.NODE_ENV === "production" ? "/resume" : "";
+
 export const RESUME_PDF_FILENAME = "Kienth_James_Acenas_Resume.pdf";
-export const RESUME_PDF_URL = `${
-  process.env.NODE_ENV === "production" ? "/resume" : ""
-}/${RESUME_PDF_FILENAME}`;
+export const RESUME_PDF_URL = `${BASE_PATH}/${RESUME_PDF_FILENAME}`;
 
 export const RESUME_DATA = {
   personal: {
@@ -368,6 +370,8 @@ export const RESUME_DATA = {
         "Awarded for successfully completing one hour of learning in the AI Ready ASEAN Hour of Code Training.",
       signatory: "Dr. Piti Srisangnam",
       signatoryTitle: "Executive Director, ASEAN Foundation",
+      pdfFilename: "Kienth_James_Acenas_AI_Ready_ASEAN_Certificate.pdf",
+      pdfUrl: `${BASE_PATH}/Kienth_James_Acenas_AI_Ready_ASEAN_Certificate.pdf`,
     },
   ] satisfies CertificationItem[],
 };
