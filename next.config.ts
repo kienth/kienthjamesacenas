@@ -1,14 +1,13 @@
 import type { NextConfig } from "next";
 
+const isProd = process.env.NODE_ENV === "production";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  output: 'export',
-  basePath: "/kienthjamesacenas",
+  output: "export",
+  basePath: isProd ? "/kienthjamesacenas" : "",
   images: {
     unoptimized: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
