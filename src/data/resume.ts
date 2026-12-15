@@ -51,6 +51,11 @@ export interface CertificationItem {
   signatoryTitle: string;
 }
 
+export const RESUME_PDF_FILENAME = "Kienth_James_Acenas_Resume.pdf";
+export const RESUME_PDF_URL = `${
+  process.env.NODE_ENV === "production" ? "/resume" : ""
+}/${RESUME_PDF_FILENAME}`;
+
 export const RESUME_DATA = {
   personal: {
     name: "Kienth James B. Acenas",

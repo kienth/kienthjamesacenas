@@ -2,15 +2,19 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { Moon, Printer, Sun } from "lucide-react";
+import { Download, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { RESUME_DATA } from "@/data/resume";
+import {
+  RESUME_DATA,
+  RESUME_PDF_FILENAME,
+  RESUME_PDF_URL,
+} from "@/data/resume";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -64,10 +68,6 @@ export function Navbar() {
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
-
-  const handlePrint = () => {
-    window.print();
-  };
 
   return (
     <header
@@ -126,18 +126,20 @@ export function Navbar() {
           <Tooltip>
             <TooltipTrigger
               render={
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handlePrint}
-                  className="gap-1.5 rounded-full px-3 text-xs"
+                <a
+                  href={RESUME_PDF_URL}
+                  download={RESUME_PDF_FILENAME}
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "sm" }),
+                    "gap-1.5 rounded-full px-3 text-xs"
+                  )}
                 />
               }
             >
-              <Printer className="size-3.5" />
-              <span className="hidden sm:inline">Print / PDF</span>
+              <Download className="size-3.5" />
+              <span className="hidden sm:inline">Download PDF</span>
             </TooltipTrigger>
-            <TooltipContent>Save a clean, print-ready PDF resume</TooltipContent>
+            <TooltipContent>Download resume as PDF</TooltipContent>
           </Tooltip>
 
           <Tooltip>

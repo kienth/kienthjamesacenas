@@ -13,6 +13,7 @@ import {
   Code2,
   Copy,
   Database,
+  Download,
   Gauge,
   GraduationCap,
   Handshake,
@@ -21,13 +22,12 @@ import {
   MapPin,
   Palette,
   Phone,
-  Printer,
   RefreshCw,
   Sparkles,
   Users,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -48,7 +48,13 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion-primitives";
-import { RESUME_DATA, type CoreSkill, type ExperienceItem } from "@/data/resume";
+import {
+  RESUME_DATA,
+  RESUME_PDF_FILENAME,
+  RESUME_PDF_URL,
+  type CoreSkill,
+  type ExperienceItem,
+} from "@/data/resume";
 import { cn } from "@/lib/utils";
 
 function LinkedInIcon({ className }: { className?: string }) {
@@ -401,15 +407,17 @@ export function ResumePage() {
                   <ArrowUpRight className="size-3.5 text-muted-foreground" />
                 </a>
 
-                <Button
-                  variant="ghost"
-                  size="lg"
-                  onClick={() => window.print()}
-                  className="gap-2 rounded-full px-4 text-muted-foreground hover:text-foreground"
+                <a
+                  href={RESUME_PDF_URL}
+                  download={RESUME_PDF_FILENAME}
+                  className={cn(
+                    buttonVariants({ variant: "ghost", size: "lg" }),
+                    "gap-2 rounded-full px-4 text-muted-foreground hover:text-foreground"
+                  )}
                 >
-                  <Printer className="size-4" />
-                  Save PDF
-                </Button>
+                  <Download className="size-4" />
+                  Download PDF
+                </a>
               </motion.div>
             </div>
 
