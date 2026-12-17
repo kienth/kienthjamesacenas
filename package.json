@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "generate:pdf": "node scripts/generate-resume-pdf.mjs",
+    "prebuild": "npm run generate:pdf",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
