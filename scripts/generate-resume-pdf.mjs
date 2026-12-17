@@ -128,7 +128,7 @@ doc
 // Core Skills
 drawSectionTitle("Core Skills");
 drawBullets([
-  "Full-Stack Web & Mobile Development (React, Next.js, Node.js, TypeScript)",
+  "Full-Stack Web & Mobile Development (React, React Native, Next.js, Node.js, TypeScript)",
   "Project Leadership & End-to-End System Architecture",
   "AI Integration & Automation (GPT models, FastBots, Meta AI, Copilot)",
   "Database Design & API Management (RESTful APIs, PostgreSQL, MySQL, Supabase)",
@@ -164,7 +164,7 @@ const experiences = [
     bullets: [
       "Served as team leader on a national project, guiding overall project execution, system planning, architecture design, cloud deployment, and ongoing system maintenance.",
       "Architected and developed the General Services Integrated System (Genesis) using React, Node.js, and MySQL for 1,000+ employees, reducing document processing time by 60% through paperless workflows.",
-      "Built an automated HR DTR and multi-level approval mobile application, cutting leave and attendance processing cycle times by 50%.",
+      "Built HRPEARS Mobile, an automated HR DTR and multi-level approval mobile application using React Native, cutting leave and attendance processing cycle times by 50%.",
       "Integrated Genesis to co-exist and interoperate with existing IT department systems, including shared login credentials and user data from legacy platforms.",
       "Deployed and maintained the system on the organization’s local on-premise Nginx servers, ensuring compliance with government IT standards, security policies, and complete technical documentation.",
     ],
@@ -262,7 +262,7 @@ const techGroups = [
   {
     title: "Languages & Frameworks:",
     items:
-      "JavaScript (ES6+), TypeScript, PHP, Python, React, Next.js, Node.js, Express.js, CodeIgniter, HTML5, CSS3, Tailwind CSS, Material UI, Bootstrap, Styled Components",
+      "JavaScript (ES6+), TypeScript, PHP, Python, React, React Native, Next.js, Node.js, Express.js, CodeIgniter, HTML5, CSS3, Tailwind CSS, Material UI, Bootstrap, Styled Components",
   },
   {
     title: "Databases & Backend Tools:",

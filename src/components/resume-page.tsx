@@ -93,7 +93,7 @@ const FILTER_OPTIONS: { value: ExperienceFilter; label: string }[] = [
 ];
 
 const HIGHLIGHT_REGEX =
-  /(\b\d[\d,]*\+\s*(?:employees|concurrent graduating students)?|\b\d+%|\bzero downtime\b|\bNext\.js\b|\bGenesis\b)/gi;
+  /(\b\d[\d,]*\+\s*(?:employees|concurrent graduating students)?|\b\d+%|\bzero downtime\b|\bNext\.js\b|\bReact Native\b|\bHRPEARS Mobile\b|\bGenesis\b)/gi;
 
 function HighlightedText({ text }: { text: string }) {
   const parts = text.split(HIGHLIGHT_REGEX);

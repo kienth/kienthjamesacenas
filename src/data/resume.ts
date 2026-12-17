@@ -115,7 +115,7 @@ export const RESUME_DATA = {
   coreSkills: [
     {
       title: "Full-Stack Web & Mobile Development",
-      detail: "React, Next.js, Node.js, TypeScript",
+      detail: "React, React Native, Next.js, Node.js, TypeScript",
       icon: "code",
     },
     {
@@ -194,11 +194,11 @@ export const RESUME_DATA = {
       highlights: [
         "Served as team leader on a national project, guiding overall project execution, system planning, architecture design, cloud deployment, and ongoing system maintenance.",
         "Architected and developed the General Services Integrated System (Genesis) using React, Node.js, and MySQL for 1,000+ employees, reducing document processing time by 60% through paperless workflows.",
-        "Built an automated HR DTR and multi-level approval mobile application, cutting leave and attendance processing cycle times by 50%.",
+        "Built HRPEARS Mobile, an automated HR DTR and multi-level approval mobile application using React Native, cutting leave and attendance processing cycle times by 50%.",
         "Integrated Genesis to co-exist and interoperate with existing IT department systems, including shared login credentials and user data from legacy platforms.",
         "Deployed and maintained the system on the organization’s local on-premise Nginx servers, ensuring compliance with government IT standards, security policies, and complete technical documentation.",
       ],
-      tags: ["React", "Node.js", "MySQL", "Mobile App", "Nginx", "Team Lead"],
+      tags: ["React", "React Native", "Node.js", "MySQL", "Nginx", "Team Lead"],
     },
     {
       id: "ustp-exam",
@@ -298,6 +298,7 @@ export const RESUME_DATA = {
         "PHP",
         "Python",
         "React",
+        "React Native",
         "Next.js",
         "Node.js",
         "Express.js",
