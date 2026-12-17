@@ -17,7 +17,7 @@ const {
 
 const doc = new PDFDocument({
   size: "LETTER",
-  margins: { top: 48, bottom: 48, left: 54, right: 54 },
+  margins: { top: 52, bottom: 52, left: 56, right: 56 },
   info: {
     Title: `${personal.name} - Resume`,
     Author: personal.name,
@@ -39,94 +39,107 @@ const COLORS = {
 const contentWidth =
   doc.page.width - doc.page.margins.left - doc.page.margins.right;
 
-function ensureSpace(minHeight = 80) {
+function ensureSpace(minHeight = 90) {
   if (doc.y + minHeight > doc.page.height - doc.page.margins.bottom) {
     doc.addPage();
   }
 }
 
 function drawSectionTitle(title) {
-  ensureSpace(64);
-  doc.moveDown(0.7);
+  ensureSpace(76);
+  doc.moveDown(1.0);
   doc
     .font("Helvetica-Bold")
     .fontSize(11.5)
     .fillColor(COLORS.accent)
-    .text(title.toUpperCase(), { characterSpacing: 0.6 });
-  const y = doc.y + 2;
+    .text(title.toUpperCase(), doc.page.margins.left, doc.y, {
+      characterSpacing: 0.7,
+    });
+  const y = doc.y + 3;
   doc
     .moveTo(doc.page.margins.left, y)
     .lineTo(doc.page.width - doc.page.margins.right, y)
     .lineWidth(0.75)
     .strokeColor(COLORS.rule)
     .stroke();
-  doc.y = y + 6;
+  doc.y = y + 10;
 }
 
 function drawBullets(items) {
   const bulletIndent = 10;
-  const textIndent = 22;
+  const textIndent = 24;
   for (const item of items) {
-    ensureSpace(32);
+    ensureSpace(40);
     const startY = doc.y;
     doc
       .font("Helvetica")
-      .fontSize(9.5)
+      .fontSize(10)
       .fillColor(COLORS.body)
       .text("•", doc.page.margins.left + bulletIndent, startY);
     doc
       .font("Helvetica")
-      .fontSize(9.5)
+      .fontSize(10)
       .fillColor(COLORS.body)
       .text(item, doc.page.margins.left + textIndent, startY, {
         width: contentWidth - textIndent,
-        lineGap: 2,
+        lineGap: 4,
       });
-    doc.moveDown(0.2);
+    doc.moveDown(0.45);
   }
 }
 
 // HEADER
 doc
   .font("Helvetica-Bold")
-  .fontSize(20)
+  .fontSize(21)
   .fillColor(COLORS.primary)
-  .text(personal.name);
+  .text(personal.name, { lineGap: 4 });
+
+doc.moveDown(0.15);
 
 doc
   .font("Helvetica-Bold")
-  .fontSize(10.5)
+  .fontSize(11)
   .fillColor(COLORS.accent)
-  .text(personal.title);
+  .text(personal.title, { lineGap: 4 });
 
-doc.moveDown(0.25);
+doc.moveDown(0.4);
 
 // Contact line 1: Location | Phone | Email
 doc.font("Helvetica").fontSize(9.5).fillColor(COLORS.muted);
 doc.text(`${personal.location}  |  ${personal.phoneDisplay}  |  `, {
   continued: true,
+  lineGap: 4,
 });
 doc.fillColor(COLORS.primary).text(personal.email, {
   link: `mailto:${personal.email}`,
   underline: true,
+  lineGap: 4,
 });
+
+doc.moveDown(0.2);
 
 // Contact line 2: LinkedIn | Online Resume
 doc.font("Helvetica").fontSize(9.5).fillColor(COLORS.muted);
-doc.text("LinkedIn: ", { continued: true });
+doc.text("LinkedIn: ", { continued: true, lineGap: 4 });
 doc.fillColor(COLORS.primary).text(personal.linkedin, {
   link: personal.linkedin,
   underline: true,
   continued: true,
+  lineGap: 4,
 });
-doc.fillColor(COLORS.muted).text("  |  Portfolio: ", { continued: true });
+doc.fillColor(COLORS.muted).text("  |  Portfolio: ", {
+  continued: true,
+  lineGap: 4,
+});
 doc.fillColor(COLORS.primary).text("https://kienth.github.io/resume", {
   link: "https://kienth.github.io/resume",
   underline: true,
+  lineGap: 4,
 });
 
 // Top accent rule
-doc.moveDown(0.35);
+doc.moveDown(0.5);
 const headerRuleY = doc.y;
 doc
   .moveTo(doc.page.margins.left, headerRuleY)
@@ -134,15 +147,15 @@ doc
   .lineWidth(1.5)
   .strokeColor(COLORS.accent)
   .stroke();
-doc.y = headerRuleY + 4;
+doc.y = headerRuleY + 6;
 
 // PROFESSIONAL SUMMARY
 drawSectionTitle("Professional Summary");
 doc
   .font("Helvetica")
-  .fontSize(9.5)
+  .fontSize(10)
   .fillColor(COLORS.body)
-  .text(personal.summary, { width: contentWidth, lineGap: 2.3 });
+  .text(personal.summary, { width: contentWidth, lineGap: 4.5 });
 
 // CORE SKILLS
 drawSectionTitle("Core Skills");
@@ -151,122 +164,125 @@ drawBullets(coreSkills.map((skill) => `${skill.title} (${skill.detail})`));
 // WORK EXPERIENCE
 drawSectionTitle("Work Experience");
 for (const exp of experience) {
-  ensureSpace(95);
+  ensureSpace(110);
   const roleLabel =
     exp.type === "Full-Time" ? exp.role : `${exp.role} (${exp.type})`;
   const rowY = doc.y;
 
   doc
     .font("Helvetica-Bold")
-    .fontSize(10.5)
+    .fontSize(11)
     .fillColor(COLORS.primary)
     .text(roleLabel, doc.page.margins.left, rowY, {
-      width: contentWidth - 150,
+      width: contentWidth - 155,
+      lineGap: 3,
     });
 
   const afterRoleY = doc.y;
 
   doc
     .font("Helvetica")
-    .fontSize(9)
+    .fontSize(9.5)
     .fillColor(COLORS.muted)
     .text(exp.period, doc.page.margins.left, rowY + 1, {
       width: contentWidth,
       align: "right",
     });
 
-  doc.y = afterRoleY;
+  doc.y = afterRoleY + 3;
 
   doc
     .font("Helvetica-Oblique")
-    .fontSize(9.5)
+    .fontSize(9.8)
     .fillColor(COLORS.muted)
-    .text(`${exp.company} — ${exp.location}`);
+    .text(`${exp.company} — ${exp.location}`, { lineGap: 3 });
 
-  doc.moveDown(0.25);
+  doc.moveDown(0.45);
   drawBullets(exp.highlights);
-  doc.moveDown(0.4);
+  doc.moveDown(0.65);
 }
 
 // TECHNICAL SKILLS
 drawSectionTitle("Technical Skills");
 for (const group of technicalSkills) {
-  ensureSpace(34);
+  ensureSpace(42);
   doc
     .font("Helvetica-Bold")
-    .fontSize(9.5)
+    .fontSize(10)
     .fillColor(COLORS.primary)
-    .text(`${group.title}: `, { continued: true });
+    .text(`${group.title}: `, { continued: true, lineGap: 4 });
   doc
     .font("Helvetica")
-    .fontSize(9.5)
+    .fontSize(10)
     .fillColor(COLORS.body)
-    .text(group.items.join(", "), { width: contentWidth, lineGap: 2 });
-  doc.moveDown(0.3);
+    .text(group.items.join(", "), { width: contentWidth, lineGap: 4 });
+  doc.moveDown(0.55);
 }
 
 // EDUCATION
 drawSectionTitle("Education");
-ensureSpace(48);
+ensureSpace(56);
 const eduY = doc.y;
 doc
   .font("Helvetica-Bold")
-  .fontSize(10)
+  .fontSize(10.5)
   .fillColor(COLORS.primary)
   .text(education.degree, doc.page.margins.left, eduY, {
-    width: contentWidth - 110,
+    width: contentWidth - 115,
+    lineGap: 3,
   });
 const afterEduY = doc.y;
 doc
   .font("Helvetica")
-  .fontSize(9)
+  .fontSize(9.5)
   .fillColor(COLORS.muted)
   .text(`Graduated ${education.graduated}`, doc.page.margins.left, eduY + 1, {
     width: contentWidth,
     align: "right",
   });
-doc.y = afterEduY;
+doc.y = afterEduY + 3;
 doc
   .font("Helvetica")
-  .fontSize(9.5)
+  .fontSize(10)
   .fillColor(COLORS.body)
-  .text(education.institution);
+  .text(education.institution, { lineGap: 4 });
 
 // AWARDS & RECOGNITION
 if (awards.length > 0) {
   drawSectionTitle("Awards & Recognition");
   for (const award of awards) {
-    ensureSpace(65);
+    ensureSpace(80);
     const awardY = doc.y;
     doc
       .font("Helvetica-Bold")
-      .fontSize(10)
+      .fontSize(10.5)
       .fillColor(COLORS.primary)
       .text(award.title, doc.page.margins.left, awardY, {
-        width: contentWidth - 110,
+        width: contentWidth - 115,
+        lineGap: 3,
       });
     const afterAwardY = doc.y;
     doc
       .font("Helvetica")
-      .fontSize(9)
+      .fontSize(9.5)
       .fillColor(COLORS.muted)
       .text(award.date, doc.page.margins.left, awardY + 1, {
         width: contentWidth,
         align: "right",
       });
-    doc.y = afterAwardY;
+    doc.y = afterAwardY + 3;
     doc
       .font("Helvetica-Oblique")
-      .fontSize(9.2)
+      .fontSize(9.5)
       .fillColor(COLORS.muted)
-      .text(`${award.issuer} — ${award.event}`);
-    doc.moveDown(0.12);
+      .text(`${award.issuer} — ${award.event}`, { lineGap: 3.5 });
+    doc.moveDown(0.25);
     doc
       .font("Helvetica")
-      .fontSize(9.2)
+      .fontSize(9.8)
       .fillColor(COLORS.body)
-      .text(award.citation, { width: contentWidth, lineGap: 1.8 });
-    doc.moveDown(0.4);
+      .text(award.citation, { width: contentWidth, lineGap: 4 });
+    doc.moveDown(0.7);
   }
 }
 
@@ -274,33 +290,34 @@ if (awards.length > 0) {
 if (certifications.length > 0) {
   drawSectionTitle("Certifications");
   for (const cert of certifications) {
-    ensureSpace(50);
+    ensureSpace(62);
     const certY = doc.y;
     doc
       .font("Helvetica-Bold")
-      .fontSize(10)
+      .fontSize(10.5)
       .fillColor(COLORS.primary)
       .text(`${cert.title} (${cert.type})`, doc.page.margins.left, certY, {
-        width: cert.date ? contentWidth - 100 : contentWidth,
+        width: cert.date ? contentWidth - 105 : contentWidth,
+        lineGap: 3,
       });
     const afterCertY = doc.y;
     if (cert.date) {
       doc
         .font("Helvetica")
-        .fontSize(9)
+        .fontSize(9.5)
         .fillColor(COLORS.muted)
         .text(cert.date, doc.page.margins.left, certY + 1, {
           width: contentWidth,
           align: "right",
         });
     }
-    doc.y = afterCertY;
+    doc.y = afterCertY + 3;
     doc
       .font("Helvetica-Oblique")
-      .fontSize(9.2)
+      .fontSize(9.5)
       .fillColor(COLORS.muted)
-      .text(`${cert.issuer} • ${cert.partners.join(", ")}`);
-    doc.moveDown(0.35);
+      .text(`${cert.issuer} • ${cert.partners.join(", ")}`, { lineGap: 3.5 });
+    doc.moveDown(0.65);
   }
 }
 
